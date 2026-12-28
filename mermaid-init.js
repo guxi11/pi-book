@@ -3,8 +3,8 @@
 // file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 (() => {
-    const darkThemes = ['frappe', 'macchiato', 'mocha'];
-    const lightThemes = ['latte'];
+    const darkThemes = ['ayu', 'navy', 'coal'];
+    const lightThemes = ['light', 'rust'];
 
     const classList = document.getElementsByTagName('html')[0].classList;
 

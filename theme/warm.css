@@ -1,0 +1,174 @@
+/* 暖纸色主题: 覆盖 mdBook 内置 light / coal 两套变量 (其余 rust/navy/ayu 保持内置)。
+   light = 米白纸色 + 深棕灰正文 + 陶土橙强调; coal = 暖深棕 + 奶油字。 */
+
+:root {
+    --content-max-width: 880px;
+    --code-font-size: 0.84em;
+    --page-padding: 18px;
+}
+
+/* ---------- light: 暖纸色 ---------- */
+.light, html:not(.js) {
+    --bg: #fbf6ec;
+    --fg: #3b3228;
+
+    --sidebar-bg: #f1e7d3;
+    --sidebar-fg: #43382c;
+    --sidebar-non-existant: #b3a58f;
+    --sidebar-active: #b4431a;
+    --sidebar-spacer: #e3d6bb;
+
+    --scrollbar: #c9b99c;
+
+    --icons: #8a7a65;
+    --icons-hover: #3b3228;
+
+    --links: #b4431a;
+    --inline-code-color: #8f3a1c;
+
+    --theme-popup-bg: #fbf6ec;
+    --theme-popup-border: #d8c9ad;
+    --theme-hover: #efe3cb;
+
+    --quote-bg: #f2e9d6;
+    --quote-border: #e2d4b8;
+    --warning-border: #c4561c;
+
+    --table-border-color: #e2d4b8;
+    --table-header-bg: #eadcc0;
+    --table-alternate-bg: #f6eddb;
+
+    --searchbar-border-color: #c9b99c;
+    --searchbar-bg: #fffaf0;
+    --searchbar-fg: #3b3228;
+    --searchbar-shadow-color: #d8c9ad;
+    --searchresults-header-fg: #7a6a55;
+    --searchresults-border-color: #d8c9ad;
+    --searchresults-li-bg: #f1e7d3;
+    --search-mark-bg: #f3c77a;
+
+    --color-scheme: light;
+
+    --footnote-highlight: #f0c98a;
+    --overlay-bg: rgba(59, 50, 40, 0.25);
+
+    --blockquote-note-color: #8a5a2b;
+    --blockquote-tip-color: #5f7f3a;
+    --blockquote-important-color: #8b4a6b;
+    --blockquote-warning-color: #c07a12;
+    --blockquote-caution-color: #b3261e;
+
+    --sidebar-header-border-color: #b4431a;
+}
+.light .hljs, html:not(.js) .hljs {
+    background: #f1e7d3 !important;
+    color: #3b3228 !important;
+}
+.light .hljs-comment, .light .hljs-quote { color: #7d6d58 !important; }
+
+/* ---------- coal: 暖深棕 ---------- */
+.coal {
+    --bg: #2a2420;
+    --fg: #e8dccb;
+
+    --sidebar-bg: #221c18;
+    --sidebar-fg: #d9ccb8;
+    --sidebar-non-existant: #6e6254;
+    --sidebar-active: #e8955a;
+    --sidebar-spacer: #342c26;
+
+    --scrollbar: #6e6254;
+
+    --icons: #a39480;
+    --icons-hover: #f1e6d3;
+
+    --links: #eea06a;
+    --inline-code-color: #f2b883;
+
+    --theme-popup-bg: #221c18;
+    --theme-popup-border: #4a3f35;
+    --theme-hover: #352d27;
+
+    --quote-bg: #342c26;
+    --quote-border: #43382f;
+    --warning-border: #e08a3c;
+
+    --table-border-color: #43382f;
+    --table-header-bg: #4a3d33;
+    --table-alternate-bg: #302822;
+
+    --searchbar-border-color: #6e6254;
+    --searchbar-bg: #3a3029;
+    --searchbar-fg: #e8dccb;
+    --searchbar-shadow-color: #1a1512;
+    --searchresults-header-fg: #a39480;
+    --searchresults-border-color: #4a3f35;
+    --searchresults-li-bg: #302822;
+    --search-mark-bg: #7a5424;
+
+    --color-scheme: dark;
+
+    --footnote-highlight: #7a5424;
+    --overlay-bg: rgba(20, 15, 12, 0.5);
+
+    --blockquote-note-color: #d6a35f;
+    --blockquote-tip-color: #9dbb73;
+    --blockquote-important-color: #c99ab4;
+    --blockquote-warning-color: #e0a63a;
+    --blockquote-caution-color: #e8685d;
+
+    --sidebar-header-border-color: #e8955a;
+}
+.coal .hljs {
+    background: #1f1a16 !important;
+    color: #e8dccb !important;
+}
+.coal .hljs-comment, .coal .hljs-quote { color: #9a8b77 !important; }
+/* 内置 tomorrow-night 的冷色 token 调暖 */
+.coal .hljs-keyword, .coal .hljs-selector-tag, .coal .hljs-literal { color: #e8955a !important; }
+.coal .hljs-string, .coal .hljs-title, .coal .hljs-section, .coal .hljs-built_in { color: #b9c97e !important; }
+.coal .hljs-number, .coal .hljs-attr, .coal .hljs-variable, .coal .hljs-name { color: #e0b46a !important; }
+.coal .hljs-type, .coal .hljs-symbol, .coal .hljs-bullet { color: #d98c8c !important; }
+
+/* ---------- 字号与排版 (对所有主题生效) ---------- */
+html {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Open Sans", "Helvetica Neue", sans-serif;
+}
+body { font-size: 1.8rem; }
+.content main { font-size: 1em; }
+.content p, .content ol, .content ul, .content dl { line-height: 1.75; }
+.content li { margin-block: 0.2em; }
+.content p { margin-block: 1em; }
+.content h1 { font-size: 1.9em; line-height: 1.3; margin-block: 0.4em 0.8em; }
+.content h2 { font-size: 1.45em; line-height: 1.35; margin-block: 2.2em 0.7em; padding-bottom: 0.2em; border-bottom: 1px solid var(--quote-border); }
+.content h3 { font-size: 1.2em; line-height: 1.4; margin-block: 1.8em 0.6em; }
+.content h4 { font-size: 1.05em; margin-block: 1.4em 0.5em; }
+.content table { font-size: 0.92em; line-height: 1.6; }
+.content table td, .content table th { padding: 6px 14px; }
+.content pre > code { font-size: 15px; line-height: 1.55; padding: 1em 1.2em; }
+.content :not(pre) > code { font-size: 0.86em; padding: 0.12em 0.4em; border-radius: 4px; background: var(--quote-bg); }
+blockquote { border-radius: 4px; border-inline-start: 4px solid var(--warning-border); border-block: 0; padding: 0.4em 1.2em; }
+.menu-title { font-size: 1.9rem; }
+.chapter li { line-height: 1.6; }
+
+/* ---------- 右侧页内目录 (pagetoc) ----------
+   <1560px 不显示 (mdBook 左侧栏已有 "本页" 目录)。>=1560px: 正文靠左并略收窄, 目录用 sticky 贴在正文右缘外侧,
+   宽度 150px, 位置跟正文右缘走, 因此不压正文也不碰右侧翻页箭头; >=1800px 正文恢复居中。 */
+@media only screen and (max-width: 1559px) {
+    .sidetoc { display: none !important; }
+}
+@media only screen and (min-width: 1560px) {
+    .content main { position: relative; margin-inline-start: 76px; margin-inline-end: auto; max-width: 860px; }
+    .sidetoc { position: absolute; top: 0; bottom: 0; left: 100%; margin: 0 0 0 18px; width: 150px; }
+    .pagetoc {
+        position: sticky; top: calc(var(--menu-bar-height) + 12px);
+        width: 150px; height: auto; max-height: calc(100vh - var(--menu-bar-height) - 48px); overflow: auto;
+        font-size: 0.76em; line-height: 1.45;
+    }
+    .pagetoc a { border-left: 2px solid var(--quote-border); padding: 4px 8px; color: var(--fg) !important; opacity: 0.8; }
+    .pagetoc a.active, .pagetoc a:hover { background: var(--quote-bg); border-left-color: var(--sidebar-active); opacity: 1; color: var(--sidebar-active) !important; }
+}
+@media only screen and (min-width: 1800px) {
+    .content main { margin-inline-start: auto; max-width: 880px; }
+}

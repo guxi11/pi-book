@@ -26,10 +26,11 @@ mdbook serve
 
 ## 主题
 
-- [Catppuccin](https://github.com/catppuccin/mdBook) v4.0.0（`theme/catppuccin.css`，latte / frappé / macchiato / mocha；默认 latte，系统深色时 mocha）；`theme/index.hbs` 只改了主题菜单；`mermaid-init.js` 的深浅色名单改成 catppuccin 的四个风味。
-- 右侧页内目录：mdbook-pagetoc（≥1440px 宽度显示，`theme/pagetoc.{css,js}` 由预处理器生成并提交）。
-- 提示框：使用 mdBook 0.5 原生的 `> [!NOTE]` / `> [!WARNING]` 等，不需要 mdbook-admonish（见下）。
-- 不兼容：mdbook-admonish 1.20.0 与 mdBook 0.5.4 不兼容（预处理报 `invalid type: null`），未采用。
+- 自写的「暖纸色」主题 `theme/warm.css`（无新依赖，仅 `additional-css`）：覆盖 mdBook 内置 **light**（米白纸色、深棕灰正文、陶土橙链接/强调）与 **coal**（暖深棕底、奶油字）两套变量；默认 light，系统深色时 coal；rust / navy / ayu 保持内置，主题菜单不变。
+- 排版：正文 18px、行高 1.75、正文宽约 880px，中文友好字体栈（PingFang SC / Noto Sans CJK SC 等），代码 15px。
+- 右侧页内目录：mdbook-pagetoc（≥1560px 宽度显示，贴在正文右缘外侧，不压正文）。
+- 提示框：使用 mdBook 0.5 原生的 `> [!NOTE]` / `> [!WARNING]` 等。mdbook-admonish 1.20.0 与 mdBook 0.5.4 不兼容（预处理报 `invalid type: null`），未采用。
+- 曾试过 Catppuccin 主题，因观感不如默认而放弃（见 git 历史）。
 
 ## skill: codebase-gitbook
 

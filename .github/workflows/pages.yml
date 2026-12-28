@@ -21,8 +21,6 @@ env:
   MERMAID_SHA256: 42aca57eea8521971cc595fe4bb853c5b8b7d9f7138a2ec9f14a0a72c210922d
   PAGETOC_VERSION: v0.3.0
   PAGETOC_SHA256: b5388ca910d950e1adaa7eb9b64f34434adf59a04ea935986b5476f39a01a12a
-  CATPPUCCIN_VERSION: v4.0.0
-  CATPPUCCIN_SHA256: e08be6a90adf39229cc7a3c08460f91bb238e14376e7de87102085cf3affa7ff
 
 jobs:
   build:
@@ -43,8 +41,6 @@ jobs:
           tar xzf "mdbook-${MDBOOK_VERSION}-x86_64-unknown-linux-musl.tar.gz" -C "$HOME/bin"
           tar xzf "mdbook-mermaid-${MERMAID_VERSION}-x86_64-unknown-linux-musl.tar.gz" -C "$HOME/bin"
           echo "$HOME/bin" >> "$GITHUB_PATH"
-      - name: Verify vendored catppuccin.css matches the release
-        run: echo "${CATPPUCCIN_SHA256}  theme/catppuccin.css" | sha256sum -c -
       - name: Build
         run: |
           mdbook build
