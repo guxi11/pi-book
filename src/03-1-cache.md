@@ -1,6 +1,8 @@
 # 03.1 请求体重发与 prompt cache：pi 每轮发多少、缓存省什么
 
 > 对应源码: `earendil-works/pi@v1.12.0` (145f6b3) · 本章状态: 已读（agent loop、各 provider 序列化与缓存字段、cache warming、compaction 的缓存策略）
+
+> [!WARNING]
 > **重要声明**：本章所有价格倍率、TTL 数字来自官方文档的文字描述，**本书未抓包实测**，没有任何一个数字是我们自己在线上请求里量出来的。
 
 ## 作用
@@ -136,9 +138,12 @@ flowchart LR
 
 ## 未验证与推断
 
-- 未验证（全书）：所有倍率与 TTL 数字均来自官方文档文字，未抓包；pi 在真实 Anthropic 请求里的 `usage.cache_creation` 分项、命中率均未实测。
-- 未验证：Claude Code 的断点数量、位置、是否重发历史（见上；笔记自述未抓包）。
-- 未验证：Anthropic message threads 的服务端语义（保留时长、与 prompt cache 的关系）——只有 pi 源码注释，官方文档未查到。
-- [推断] "改较早消息会让 threads 退化为整段重发"：由源码哈希逻辑推出，未在线上复现。
-- [推断] OAuth 模式最多 4 个断点：按源码标记点计数。
-- 未验证：OpenAI 兼容服务里 `cache_control` 式标记 (`packages/ai/src/api/openai-completions.ts:996-1005`) 的各厂商支持情况。
+> [!NOTE]
+> 以下 [推断] 与「未验证」条目是本章证据边界；外部数字均未抓包实测。
+>
+> - 未验证（全书）：所有倍率与 TTL 数字均来自官方文档文字，未抓包；pi 在真实 Anthropic 请求里的 `usage.cache_creation` 分项、命中率均未实测。
+> - 未验证：Claude Code 的断点数量、位置、是否重发历史（见上；笔记自述未抓包）。
+> - 未验证：Anthropic message threads 的服务端语义（保留时长、与 prompt cache 的关系）——只有 pi 源码注释，官方文档未查到。
+> - [推断] "改较早消息会让 threads 退化为整段重发"：由源码哈希逻辑推出，未在线上复现。
+> - [推断] OAuth 模式最多 4 个断点：按源码标记点计数。
+> - 未验证：OpenAI 兼容服务里 `cache_control` 式标记 (`packages/ai/src/api/openai-completions.ts:996-1005`) 的各厂商支持情况。

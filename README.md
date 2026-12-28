@@ -11,7 +11,7 @@ pi（[earendil-works/pi](https://github.com/earendil-works/pi)）v1.12.0 的中�
 
 ## 构建
 
-需要 [mdBook](https://github.com/rust-lang/mdBook) 0.5.x 与 [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) 0.17.x（图用浏览器端 mermaid 渲染）：
+需要 [mdBook](https://github.com/rust-lang/mdBook) 0.5.x、[mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) 0.17.x（图用浏览器端 mermaid 渲染）、[mdbook-pagetoc](https://github.com/slowsage/mdbook-pagetoc) 0.3.x（右侧页内目录）：
 
 ```bash
 mdbook build        # 产物在 book/
@@ -23,6 +23,13 @@ mdbook serve
 ## 说明
 
 本书由自建的 `codebase-gitbook` skill 的流程产出，skill 随仓库放在 [`skill/codebase-gitbook/`](skill/codebase-gitbook)。外部事实（官方文档价格/倍率、社区项目热度等）写明了来源与查阅日期；未抓包实测的数字在正文中明确标注。
+
+## 主题
+
+- [Catppuccin](https://github.com/catppuccin/mdBook) v4.0.0（`theme/catppuccin.css`，latte / frappé / macchiato / mocha；默认 latte，系统深色时 mocha）；`theme/index.hbs` 只改了主题菜单；`mermaid-init.js` 的深浅色名单改成 catppuccin 的四个风味。
+- 右侧页内目录：mdbook-pagetoc（≥1440px 宽度显示，`theme/pagetoc.{css,js}` 由预处理器生成并提交）。
+- 提示框：使用 mdBook 0.5 原生的 `> [!NOTE]` / `> [!WARNING]` 等，不需要 mdbook-admonish（见下）。
+- 不兼容：mdbook-admonish 1.20.0 与 mdBook 0.5.4 不兼容（预处理报 `invalid type: null`），未采用。
 
 ## skill: codebase-gitbook
 

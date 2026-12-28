@@ -10,10 +10,14 @@ build-dir = "book"
 [output.html]
 site-url = "/pi-book/"
 git-repository-url = "https://github.com/guxi11/pi-book"
-default-theme = "light"
-additional-js = ["mermaid.min.js", "mermaid-init.js"]
+default-theme = "latte"
+preferred-dark-theme = "mocha"
+additional-css = ["theme/catppuccin.css", "theme/pagetoc.css"]
+additional-js = ["mermaid.min.js", "mermaid-init.js", "theme/pagetoc.js"]
 
 [preprocessor]
 
 [preprocessor.mermaid]
 command = "mdbook-mermaid"
+
+[preprocessor.pagetoc]

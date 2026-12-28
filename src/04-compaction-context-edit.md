@@ -1,6 +1,8 @@
 # 04 compaction 与 context_edit：谁来缩小上下文、按什么顺序、风险在哪
 
 > 对应源码: `earendil-works/pi@v1.12.0` (145f6b3) · 本章状态: 已读（触发、切点、摘要、写回、投影；`context_edit` 的类型、投影、内置用法）
+
+> [!NOTE]
 > 区分：**[确认] = pi 1.12.0 源码/文档已有的能力**；**[推断] / 提案 = 本仓库笔记与原型（`prototypes/image-prune`、`pi-image-molt`）的设想，不是 pi 的能力**。
 
 ## 作用
@@ -14,6 +16,7 @@ pi 有两种"缩小模型看到的上下文"的机制，作用层次不同：
 
 本章回答：compaction 何时触发、怎么选切点、怎么生成摘要、写回什么；`context_edit` 的粒度与投影顺序；对图片的处理能走哪条路、风险在哪。
 
+> [!NOTE]
 > 与旧笔记的出入：笔记（`image-prune`）里提到 `context_edit` 时只引用了 issue #13634（"提 `maxRequestBytes` + append-only `context_edit` 丢最老图，实现在个人 fork"）与 #12946（pi-durable 的 ContextEdit）。以 v1.12.0 源码为准，`context_edit` **早已是 pi 核心的 session 条目类型**（0.87.0 引入，`packages/coding-agent/CHANGELOG.md:1203-1217`），`pi-durable` 里另有一个概念相近但独立的 `ContextEdit` 类型 (`packages/durable/src/types.ts:466-478`)。
 
 ## 关键文件
