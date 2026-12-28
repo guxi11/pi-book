@@ -1,0 +1,19 @@
+[book]
+title = "pi 源码解读 (v1.12.0): CLI 栈与 Roam 栈"
+authors = ["guxi11"]
+language = "zh"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+site-url = "/pi-book/"
+git-repository-url = "https://github.com/guxi11/pi-book"
+default-theme = "light"
+additional-js = ["mermaid.min.js", "mermaid-init.js"]
+
+[preprocessor]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
