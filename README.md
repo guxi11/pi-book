@@ -22,4 +22,14 @@ mdbook serve
 
 ## 说明
 
-本书由一个自建的 `codebase-gitbook` skill 的流程产出（skill 暂未公开）。外部事实（官方文档价格/倍率、社区项目热度等）写明了来源与查阅日期；未抓包实测的数字在正文中明确标注。
+本书由自建的 `codebase-gitbook` skill 的流程产出，skill 随仓库放在 [`skill/codebase-gitbook/`](skill/codebase-gitbook)。外部事实（官方文档价格/倍率、社区项目热度等）写明了来源与查阅日期；未抓包实测的数字在正文中明确标注。
+
+## skill: codebase-gitbook
+
+`skill/codebase-gitbook/` 是一个 Claude Code 风格的 skill（`SKILL.md` + 模板 + 脚本）：分析一个开源仓库并产出带 `文件:行号` 证据、每章带 Mermaid 图的中文 mdBook。
+
+- 流程：拉仓库记 SHA → 分层读 → 每章固定模板（作用 / 关键文件+行号 / 依赖 / 图 / 未验证）→ 多作者并行各写不同章节 → 校验 → `mdbook build` → 发布。详见 `SKILL.md`。
+- 使用：把 `skill/codebase-gitbook/` 拷到你的 skills 目录（本仓库不自动安装）；也可只用其中脚本：
+  - `scripts/lint-book.mjs --src <被分析仓库根> --book <book/src>`：引用文件与行号存在性、章节结构、私密串（可用环境变量 `PRIVATE_EXTRA` 追加自己的用户名/主机名正则）。
+  - `scripts/validate-mermaid.mjs <目录|文件>`：无浏览器校验 Mermaid 语法，依赖 `npm i mermaid@<与 book 内置 mermaid.min.js 同版本> jsdom dompurify`，装在 `$MERMAID_CHECK_DIR`（默认 `~/tools/mermaid-check`）。
+  - `scripts/build-and-check.sh <被分析仓库根> <book 目录>`：lint → mermaid 校验 → `mdbook build`。
